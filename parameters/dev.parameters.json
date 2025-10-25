@@ -1,0 +1,30 @@
+{
+  "$schema": "https://schema.management.azure.com/schemas/2019-04-01/deploymentParameters.json#",
+  "contentVersion": "1.0.0.0",
+  "parameters": {
+    "location": {
+      "value": "eastus"
+    },
+    "storageAccountName": {
+      "value": "cldtododevstore"
+    },
+    "storageTableName": {
+      "value": "todos"
+    },
+    "appInsightsName": {
+      "value": "cldtododev-ai"
+    },
+    "functionPlanName": {
+      "value": "cldtododev-func-plan"
+    },
+    "functionAppName": {
+      "value": "cldtododev-func"
+    },
+    "webPlanName": {
+      "value": "cldtododev-web-plan"
+    },
+    "webAppName": {
+      "value": "cldtododev-web"
+    }
+  }
+}
