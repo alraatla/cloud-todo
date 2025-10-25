@@ -151,7 +151,7 @@ Replace `cldtododev-rg` and `main` with your actual deployment name if it differ
   cd backend
   func azure functionapp publish <function-app-name>
   ```
-  # Example: Publish to Azure Function App named `cldtododev-func`
+> **Example:**Publish to Azure Function App named `cldtododev-func`
   ```bash
   func azure functionapp publish cldtododev-func
   ```
@@ -175,13 +175,6 @@ Replace `cldtododev-rg` and `main` with your actual deployment name if it differ
   ```
   
   Alternatively, configure your CI/CD pipeline to build the Vite project and deploy the `dist` artifacts.
-
-## Known Limitations & Assumptions
-- Authentication/authorization is not implemented; all endpoints are anonymous and should not be exposed publicly without additional protection.
-- Todo items support creation and listing only—no update, delete, or completion workflows are provided.
-- The infrastructure template defaults to the `Standard_LRS` storage SKU and consumption-tier Function App. Adjust SKUs to meet production requirements.
-- Table Storage is used as a lightweight persistence layer; there is no migration or schema management beyond table creation.
-- Client-side configuration expects a single Functions API endpoint; multi-environment routing must be handled externally (e.g., via separate deployments).
 
 
 ## Current Status & reflection
