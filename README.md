@@ -11,9 +11,9 @@ Cloud Todo is a sample full-stack application that demonstrates how to combine a
 - Reads the `VITE_FUNCTIONS_BASE_URL` environment variable at build/runtime to locate the API.
 
 ### Backend
-- Azure Functions (Python) app that exposes two HTTP-triggered functions:
-  - `TaskCreate` (`POST /tasks`) inserts todo items into Azure Table Storage.
-  - `TaskList` (`GET /tasks`) retrieves todo items by partition key.
+- Azure Functions (Python) app that exposes a HTTP-trigger function with two req methods:
+  - POST `/tasks` inserts todo items into Azure Table Storage.
+  - GET (`/tasks`) retrieves todo items by partition key.
 - Storage access is centralized in `backend/shared/table.py`, which expects:
   - `AZURE_TABLES_CONNECTION_STRING` – Table Storage connection string.
   - `TASKS_TABLE_NAME` – Table name to create/use.
@@ -27,9 +27,9 @@ Cloud Todo is a sample full-stack application that demonstrates how to combine a
 - Deployment outputs include the Function App URL, Web App URL, and storage connection string for downstream configuration.
 
 ## Prerequisites
-- Node.js 18 LTS or later and npm (required by Vite and the App Service Node runtime stack).
+- Node.js 20 LTS or later and npm (required by Vite and the App Service Node runtime stack).
 - Python 3.11 (matches the default `python|3.11` runtime configured for the Function App).
-- [Azure CLI](https://learn.microsoft.com/cli/azure/) 2.50.0 or later.
+- [Azure CLI](https://learn.microsoft.com/cli/azure/) 2.72.0. NOTE: 2.73.0 exposes some errors when deploying. [Issue](https://github.com/Azure/azure-cli/issues/31581)
 - [Azure Functions Core Tools](https://learn.microsoft.com/azure/azure-functions/functions-run-local) v4.
 - [Azurite](https://learn.microsoft.com/azure/storage/common/storage-use-azurite) (Docker image or npm package) **or** an Azure Storage account with Table Storage enabled.
 - Optional: [Azure Static Web Apps CLI](https://learn.microsoft.com/azure/static-web-apps/cli) or deployment tooling if you plan to automate frontend deployments.
@@ -43,7 +43,7 @@ cd cloud-todo
 ```
 
 ### 2. Start Table Storage locally (choose one)
-- **Azurite Docker container**
+- **Azurite Docker container. NOT TESTED**
   ```bash
   docker run --name azurite -p 10000:10000 -p 10001:10001 -p 10002:10002 mcr.microsoft.com/azure-storage/azurite azurite --tableHost 0.0.0.0 --blobHost 0.0.0.0 --queueHost 0.0.0.0
   ```
@@ -87,7 +87,7 @@ cd cloud-todo
    ```
 2. Create `.env` based on `.env.example` (if present) or define `VITE_FUNCTIONS_BASE_URL` manually:
    ```bash
-   echo "VITE_FUNCTIONS_BASE_URL=http://localhost:7071/api" > .env
+   cp .env.example .env
    ```
 3. Start the development server:
    ```bash
@@ -109,6 +109,13 @@ az deployment group create \
   --template-file infrastructure/main.bicep \
   --parameters @infrastructure/parameters/dev.parameters.json
 ```
+> **Example:**
+```bash
+az deployment group create \
+  --resource-group cldtododev-rg \
+  --template-file infrastructure/main.bicep \
+  --parameters @infrastructure/parameters/dev.parameters.json
+```
 Capture the deployment outputs (Function App name/URL, Web App name/URL, storage connection string):
 ```bash
 az deployment group show \
@@ -116,6 +123,17 @@ az deployment group show \
   --name <deployment-name> \
   --query "properties.outputs"
 ```
+> **Example:**
+
+```bash
+az deployment group show \
+  --resource-group cldtododev-rg \
+  --name main \
+  --query "properties.outputs"
+```
+
+Replace `cldtododev-rg` and `main` with your actual deployment name if it differs.
+
 
 ### 2. Configure application settings
 - **Function App** (`az functionapp config appsettings set` or Portal):
@@ -133,6 +151,11 @@ az deployment group show \
   cd backend
   func azure functionapp publish <function-app-name>
   ```
+  # Example: Publish to Azure Function App named `cldtododev-func`
+  ```bash
+  func azure functionapp publish cldtododev-func
+  ```
+
   This packages the Functions project and publishes it to the provisioned Function App.
 
 - **Frontend**
@@ -145,6 +168,12 @@ az deployment group show \
     --name <web-app-name> \
     --src-path dist
   ```
+  If this does not work, compress the dist path, and deploy the zip.
+  **Example**
+    ```bash
+  Compress-Archive -Path .\dist\* -DestinationPath dist.zip -Force
+  ```
+  
   Alternatively, configure your CI/CD pipeline to build the Vite project and deploy the `dist` artifacts.
 
 ## Known Limitations & Assumptions

@@ -29,7 +29,7 @@ Resource names, locations, SKU selections, runtime stacks, and key configuration
 | `functionsExtensionVersion` | Functions extension version (defaults to `~4`). |
 | `webPlanName` / `webPlanSkuName` / `webPlanSkuTier` | App Service plan for the React web app. |
 | `webAppName` | Web App resource name. |
-| `webAppLinuxFxVersion` | Runtime stack for the Web App (defaults to `NODE|18-lts`). |
+| `webAppLinuxFxVersion` | Runtime stack for the Web App (defaults to `NODE|20-lts`). |
 | `storageConnectionStringSettingName` | Name of the app setting that exposes the Storage Account connection string to the apps. |
 
 ### Outputs
@@ -39,6 +39,23 @@ The deployment emits values that can be consumed by deployment scripts or CI/CD 
 - `functionAppUrl` – HTTPS endpoint for the Function App.
 - `storageAccountConnectionStringOutput` – Storage connection string for app configuration.
 - `webAppUrl` – HTTPS endpoint for the React web app.
+
+## Resource provider registration (once per subscription)
+
+Some regions/subscriptions require the following resource providers to be registered before creating Application Insights or related resources. Run these once per subscription:
+
+```powershell
+# Optional: confirm current subscription
+az account show --query name
+
+# Register required providers
+az provider register --namespace Microsoft.OperationalInsights
+az provider register --namespace Microsoft.Insights
+
+# Verify they show as Registered (may take a minute)
+az provider show -n Microsoft.OperationalInsights --query registrationState -o tsv
+az provider show -n Microsoft.Insights --query registrationState -o tsv
+```
 
 ## Deployment
 
