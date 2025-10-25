@@ -153,3 +153,4 @@ dist/
 .vscode/
 .vscode/
 __pycache__/
+*.zip
