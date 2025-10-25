@@ -36,9 +36,9 @@ function TaskList({ refreshToken }: TaskListProps) {
         if (!response.ok) {
           throw new Error(`Failed to load tasks. (${response.status})`);
         }
-        const data: Task[] = await response.json();
+        const data: { tasks: Task[] } = await response.json();
         if (isMounted) {
-          setTasks(data);
+          setTasks(data.tasks);
         }
       } catch (fetchError: unknown) {
         if (isMounted) {
@@ -91,28 +91,6 @@ function TaskList({ refreshToken }: TaskListProps) {
                       <Typography component="span" variant="subtitle1" fontWeight={600}>
                         {task.title}
                       </Typography>
-                    }
-                    secondary={
-                      <Stack spacing={0.5} mt={1}>
-                        {task.description && (
-                          <Typography component="span" variant="body2" color="text.secondary">
-                            {task.description}
-                          </Typography>
-                        )}
-                        <Stack direction="row" spacing={1} alignItems="center">
-                          <EventNoteIcon fontSize="small" color="action" />
-                          <Typography variant="caption" color="text.secondary">
-                            {task.dueDate
-                              ? new Date(task.dueDate).toLocaleString()
-                              : 'No due date'}
-                          </Typography>
-                        </Stack>
-                        {task.status && (
-                          <Typography variant="caption" color="text.secondary">
-                            Status: {task.status}
-                          </Typography>
-                        )}
-                      </Stack>
                     }
                   />
                 </ListItem>

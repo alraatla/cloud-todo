@@ -22,8 +22,6 @@ interface SubmissionState {
 
 const initialPayload: CreateTaskPayload = {
   title: '',
-  description: '',
-  dueDate: ''
 };
 
 function TaskForm({ onTaskCreated }: TaskFormProps) {
@@ -47,8 +45,6 @@ function TaskForm({ onTaskCreated }: TaskFormProps) {
         },
         body: JSON.stringify({
           title: payload.title.trim(),
-          description: payload.description?.trim() || undefined,
-          dueDate: payload.dueDate ? new Date(payload.dueDate).toISOString() : undefined
         })
       });
 
@@ -87,7 +83,7 @@ function TaskForm({ onTaskCreated }: TaskFormProps) {
         )}
         <Box component="form" noValidate onSubmit={handleSubmit}>
           <Grid container spacing={2}>
-            <Grid item xs={12} md={6}>
+            <Grid item md={12}>
               <TextField
                 required
                 fullWidth
@@ -96,29 +92,6 @@ function TaskForm({ onTaskCreated }: TaskFormProps) {
                 value={payload.title}
                 onChange={handleChange('title')}
                 placeholder="e.g. Review pull requests"
-              />
-            </Grid>
-            <Grid item xs={12} md={6}>
-              <TextField
-                fullWidth
-                label="Due Date"
-                type="date"
-                name="dueDate"
-                value={payload.dueDate ?? ''}
-                onChange={handleChange('dueDate')}
-                InputLabelProps={{ shrink: true }}
-              />
-            </Grid>
-            <Grid item xs={12}>
-              <TextField
-                fullWidth
-                label="Description"
-                name="description"
-                value={payload.description ?? ''}
-                onChange={handleChange('description')}
-                placeholder="Add details to help complete the task"
-                multiline
-                minRows={3}
               />
             </Grid>
             <Grid item xs={12} display="flex" justifyContent={{ xs: 'stretch', sm: 'flex-end' }}>

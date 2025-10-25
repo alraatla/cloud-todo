@@ -1,15 +1,17 @@
 export interface Task {
   id: string;
   title: string;
-  description?: string;
-  status?: 'pending' | 'in-progress' | 'completed';
-  dueDate?: string;
   createdAt?: string;
-  updatedAt?: string;
 }
 
 export interface CreateTaskPayload {
   title: string;
-  description?: string;
-  dueDate?: string;
+}
+
+declare global {
+  interface Window {
+    __RUNTIME_CONFIG__?: {
+      VITE_FUNCTIONS_BASE_URL?: string;
+    };
+  }
 }
