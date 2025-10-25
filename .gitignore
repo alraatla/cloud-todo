@@ -137,3 +137,19 @@ dist
 # Vite logs files
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+data
+local.settings.json
+.cursorignore
+dist.zip
+dist/
+.vscode/
+.funcignore
+.venv/
+.env
+.env.*
+!.env.example
+.DS_Store
+.vscode/
+.vscode/
+__pycache__/
