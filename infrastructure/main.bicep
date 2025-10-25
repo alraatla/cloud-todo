@@ -48,16 +48,16 @@ param functionsExtensionVersion string = '~4'
 param webPlanName string
 
 @description('SKU name for the web application App Service plan.')
-param webPlanSkuName string = 'S1'
+param webPlanSkuName string = 'F1'
 
 @description('SKU tier for the web application App Service plan.')
-param webPlanSkuTier string = 'Standard'
+param webPlanSkuTier string = 'Free'
 
 @description('Name of the React web application.')
 param webAppName string
 
 @description('Linux runtime stack for the web application (format: NODE|<version>).')
-param webAppLinuxFxVersion string = 'NODE|18-lts'
+param webAppLinuxFxVersion string = 'NODE|20-lts'
 
 @description('Name of the application setting used to expose the Storage Account connection string.')
 param storageConnectionStringSettingName string = 'StorageAccountConnectionString'
@@ -98,7 +98,7 @@ resource appInsights 'microsoft.insights/components@2020-02-02' = {
   kind: 'web'
   properties: {
     Application_Type: 'web'
-    IngestionMode: 'LogAnalytics'
+    IngestionMode: 'ApplicationInsights'
   }
 }
 
@@ -133,6 +133,14 @@ resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
           value: storageAccountConnectionString
         }
         {
+          name: 'AZURE_TABLES_CONNECTION_STRING'
+          value: storageAccountConnectionString
+        }
+        {
+          name: 'TASKS_TABLE_NAME'
+          value: storageTableName
+        }
+        {
           name: 'FUNCTIONS_EXTENSION_VERSION'
           value: functionsExtensionVersion
         }
@@ -153,8 +161,6 @@ resource functionApp 'Microsoft.Web/sites@2023-12-01' = {
       ftpsState: 'Disabled'
     }
   }
-  httpsOnly: true
-  clientAffinityEnabled: false
   dependsOn: [
     todoTable
   ]
@@ -195,7 +201,7 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
           value: appInsights.properties.ConnectionString
         }
         {
-          name: 'FUNCTION_APP_BASE_URL'
+          name: 'VITE_FUNCTIONS_BASE_URL'
           value: 'https://${functionApp.properties.defaultHostName}'
         }
       ]
@@ -203,11 +209,6 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
       ftpsState: 'Disabled'
     }
   }
-  httpsOnly: true
-  clientAffinityEnabled: false
-  dependsOn: [
-    functionApp
-  ]
 }
 
 output functionAppUrl string = 'https://${functionApp.properties.defaultHostName}'
