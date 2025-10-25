@@ -202,7 +202,7 @@ resource webApp 'Microsoft.Web/sites@2023-12-01' = {
         }
         {
           name: 'VITE_FUNCTIONS_BASE_URL'
-          value: 'https://${functionApp.properties.defaultHostName}'
+          value: 'https://${functionApp.properties.defaultHostName}/api'
         }
       ]
       http20Enabled: true
