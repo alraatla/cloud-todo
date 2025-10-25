@@ -198,8 +198,9 @@ I was able to create the project, with its individual deliverables, but there we
 
 *Reflection*
 I used ChatGPT to understand Bicep better, then requested Codex to create a plan for the project. 
+Looking back, I should have used more time on the prompts that I was using. For example refine them with other instances of ChatGPT or other providers. 
 It was my first time using Codex Plan, and I did not realize in the UI where you could modify the tasks it had come up with. If I had checked them, I could have prevented a few of the mistakes it made.
-After letting Codex execute the plan, checking the code, and pull requesting the changes, I pulled the repo locally.
+After letting Codex execute the plan, checking the code it made, and pull requesting the changes, I pulled the repo locally.
 
 After some difficulty, I got the functions running with a local Azurite instance. 
 Getting the frontend running was somewhat trivial to me. That part of the project was probably the one that I was most comfortable with, but I didn't have much time to spend on it because of the problems in the backend.
@@ -208,4 +209,4 @@ With that part of the project came a lot of unfamiliar tech, and a lot of time w
 Using Cursor, I was finally able to get the infra cloud deployment working. I was also able to deploy the Azure Function app. But with the web app came a lot of problems. I was able to build it locally, but for some reason trying to deploy the dist was not working. First I tried to deploy the dist path -- didn't work, the command couldn't find the path or it was "unauthorized" to do so. Tried to compress and deploy the zip -- did somewhat work, but the page was not showing correctly.
 After that, I had to stop development and start wrapping up.
 
-I learned a lot during this project so I would say this was a success, given the time restriction. I did know that finishing the project with so much unfamiliar tech in such a short time would be due to pure luck. Nevertheless, it is quite disappointing to return a project in such a sorry state. Hopefully in the screen recording I am able to vocalize my thoughts in a coherent manner.
+I learned a lot during this project so I would say this was a success, given the time restriction. I did know that finishing the project with so much unfamiliar tech in such a short time would be due to pure luck. Nevertheless, it is disappointing to return a project in such a sorry state.
