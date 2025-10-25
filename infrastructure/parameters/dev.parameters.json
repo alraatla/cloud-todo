@@ -3,7 +3,7 @@
   "contentVersion": "1.0.0.0",
   "parameters": {
     "location": {
-      "value": "eastus"
+      "value": "westeurope"
     },
     "storageAccountName": {
       "value": "cldtododevstore"
@@ -17,11 +17,23 @@
     "functionPlanName": {
       "value": "cldtododev-func-plan"
     },
+    "functionPlanSkuName": {
+      "value": "B1"
+    },
+    "functionPlanSkuTier": {
+      "value": "Basic"
+    },
     "functionAppName": {
       "value": "cldtododev-func"
     },
     "webPlanName": {
       "value": "cldtododev-web-plan"
+    },
+    "webPlanSkuName": {
+      "value": "F1"
+    },
+    "webPlanSkuTier": {
+      "value": "Free"
     },
     "webAppName": {
       "value": "cldtododev-web"
