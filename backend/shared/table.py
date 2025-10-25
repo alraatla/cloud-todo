@@ -19,12 +19,14 @@ def get_table_client(table_name: Optional[str] = None):
     """
 
     connection_string = os.environ.get(ENV_CONNECTION_STRING)
+    print("connection_string" + str(connection_string))
     if not connection_string:
         raise TableConfigurationError(
             f"Environment variable '{ENV_CONNECTION_STRING}' is not set."
         )
 
     resolved_table_name = table_name or os.environ.get(ENV_TABLE_NAME)
+    print("resolved_table_name" + str(resolved_table_name))
     if not resolved_table_name:
         raise TableConfigurationError(
             f"Environment variable '{ENV_TABLE_NAME}' is not set."
@@ -32,9 +34,15 @@ def get_table_client(table_name: Optional[str] = None):
 
     try:
         service_client = TableServiceClient.from_connection_string(connection_string)
+        
+        service_client.create_table_if_not_exists(resolved_table_name)
+        print("service_client" + str(service_client))
         table_client = service_client.get_table_client(resolved_table_name)
-        table_client.create_table_if_not_exists()
+        print("table_client" + str(table_client))
         return table_client
+    except Exception as e:
+        print("table error:", type(e).__name__, str(e))
+        raise e
     except AzureError as exc:  # pragma: no cover - network operations
         raise RuntimeError("Failed to connect to Azure Table Storage") from exc
 

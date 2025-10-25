@@ -3,5 +3,18 @@
   "extensionBundle": {
     "id": "Microsoft.Azure.Functions.ExtensionBundle",
     "version": "[3.*, 4.0.0)"
+  },
+  "logging": {
+    "console": {
+      "isEnabled": true
+    },
+    "logLevel": {
+      "default": "Information",
+      "Host.Results": "Information",
+      "Function": "Information",
+      "Function.tasks": "Trace",
+      "Function.tasks.User": "Trace",
+      "Worker": "Information"
+    }
   }
 }
