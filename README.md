@@ -168,7 +168,7 @@ Replace `cldtododev-rg` and `main` with your actual deployment name if it differ
     --name <web-app-name> \
     --src-path dist
   ```
-  If this does not work, compress the dist path, and deploy the zip.
+  If this does not work, compress the dist path, and deploy the zip. If doing it this way, you need to add a env variable: WEBSITE_RUN_FROM_PACKAGE=1
   **Example**
     ```bash
   Compress-Archive -Path .\dist\* -DestinationPath dist.zip -Force
@@ -182,3 +182,30 @@ Replace `cldtododev-rg` and `main` with your actual deployment name if it differ
 - The infrastructure template defaults to the `Standard_LRS` storage SKU and consumption-tier Function App. Adjust SKUs to meet production requirements.
 - Table Storage is used as a lightweight persistence layer; there is no migration or schema management beyond table creation.
 - Client-side configuration expects a single Functions API endpoint; multi-environment routing must be handled externally (e.g., via separate deployments).
+
+
+## Current Status & reflection
+- NOT WORKING
+- Frontend, backend and infra deployment work on their own, but integration of the stack was left unfinished due to time restrictions
+
+I was able to create the project, with its individual deliverables, but there were a lot of hurdles along the way. 
+*Workflow:*
+1. Initil thoughts and plan on sublime
+2. ChatGPT to understand the technologies better (mainly bicep)
+3. Codex to create a plan and execute its steps (frontend, backend, infrastructure, README.md update)
+4. Clone locally, get the project running in a local environment
+5. Pivot to infrastructure deployment
+
+*Reflection*
+I used ChatGPT to understand Bicep better, then requested Codex to create a plan for the project. 
+It was my first time using Codex Plan, and I did not realize in the UI where you could modify the tasks it had come up with. If I had checked them, I could have prevented a few of the mistakes it made.
+After letting Codex execute the plan, checking the code, and pull requesting the changes, I pulled the repo locally.
+
+After some difficulty, I got the functions running with a local Azurite instance. 
+Getting the frontend running was somewhat trivial to me. That part of the project was probably the one that I was most comfortable with, but I didn't have much time to spend on it because of the problems in the backend.
+I couldn't understand why I couldn't get anything to print in the terminal. print / logging.info / logging.error calls were not working. After spending too much time trying to get the local backend and integration to work, I decided to pivot to cloud deployment.
+With that part of the project came a lot of unfamiliar tech, and a lot of time was spent on very basic errors.
+Using Cursor, I was finally able to get the infra cloud deployment working. I was also able to deploy the Azure Function app. But with the web app came a lot of problems. I was able to build it locally, but for some reason trying to deploy the dist was not working. First I tried to deploy the dist path -- didn't work, the command couldn't find the path or it was "unauthorized" to do so. Tried to compress and deploy the zip -- did somewhat work, but the page was not showing correctly.
+After that, I had to stop development and start wrapping up.
+
+I learned a lot during this project so I would say this was a success, given the time restriction. I did know that finishing the project with so much unfamiliar tech in such a short time would be due to pure luck. Nevertheless, it is quite disappointing to return a project in such a sorry state. Hopefully in the screen recording I am able to vocalize my thoughts in a coherent manner.
