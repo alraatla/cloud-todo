@@ -2,6 +2,7 @@ import json
 import logging
 from datetime import datetime, timezone
 from uuid import uuid4
+logging.basicConfig(level=logging.INFO)
 
 import azure.functions as func
 from azure.core.exceptions import AzureError
@@ -33,14 +34,41 @@ def _parse_request(req: func.HttpRequest) -> dict:
     return {"title": title.strip()}
 
 
-def main(req: func.HttpRequest) -> func.HttpResponse:
-    if req.method != "POST":
+def _handle_get(req: func.HttpRequest) -> func.HttpResponse:
+    try:
+        logging.info("get_table_client")
+        table_client = get_table_client()
+        logging.info("table_client")
+        entities = table_client.list_entities()
+        tasks = []
+        for entity in entities:
+            if entity.get("PartitionKey") != PARTITION_KEY:
+                continue
+            tasks.append(
+                {
+                    "id": entity.get("RowKey"),
+                    "title": entity.get("title"),
+                    "createdAt": entity.get("createdAt"),
+                }
+            )
+    except (AzureError, Exception) as exc:  # pragma: no cover - requires Azure Table service
+        logging.exception("Failed to list tasks from table storage")
+        status_code, message = map_table_error(exc)
+
         return func.HttpResponse(
-            body=json.dumps({"error": "Method not allowed."}),
-            status_code=405,
+            body=json.dumps({"error": message}),
+            status_code=status_code,
             mimetype="application/json",
         )
 
+    return func.HttpResponse(
+        body=json.dumps({"tasks": tasks}),
+        status_code=200,
+        mimetype="application/json",
+    )
+
+
+def _handle_post(req: func.HttpRequest) -> func.HttpResponse:
     try:
         task_data = _parse_request(req)
     except ValueError as exc:
@@ -64,6 +92,7 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
     except (AzureError, Exception) as exc:  # pragma: no cover - requires Azure Table service
         logging.exception("Failed to insert task into table storage")
         status_code, message = map_table_error(exc)
+
         return func.HttpResponse(
             body=json.dumps({"error": message}),
             status_code=status_code,
@@ -75,3 +104,18 @@ def main(req: func.HttpRequest) -> func.HttpResponse:
         status_code=201,
         mimetype="application/json",
     )
+
+
+def main(req: func.HttpRequest) -> func.HttpResponse:
+    logging.info("main")
+    if req.method == "GET":
+        return _handle_get(req)
+    elif req.method == "POST":
+        return _handle_post(req)
+    else:
+        return func.HttpResponse(
+            body=json.dumps({"error": "Method not allowed."}),
+            status_code=405,
+            mimetype="application/json",
+        )
+
