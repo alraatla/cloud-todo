@@ -95,6 +95,14 @@ cd cloud-todo
    ```
    Vite serves the SPA on `http://localhost:5173` by default. API requests proxy to the Functions host URL you configured.
 
+#### Production build configuration
+- For production builds, set the frontend environment in `frontend/.env.production` (or `.env.production.local`) before running `npm run build`.
+- At minimum, define:
+  ```bash
+  VITE_FUNCTIONS_BASE_URL=https://<function-app-name>.azurewebsites.net/api
+  ```
+- Only variables prefixed with `VITE_` are embedded by Vite. If this file is missing or the value is empty, the built app will default to `http://localhost:7071/api` and calls will fail in Azure.
+
 ## Deploying to Azure
 
 ### 1. Provision infrastructure with Bicep
